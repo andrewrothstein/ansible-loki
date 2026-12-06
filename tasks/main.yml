@@ -1,6 +1,9 @@
 ---
-- name: resolve platform specific vars
-  include_vars: '{{ item }}'
+- name: Installing andrewrothstein.unarchivedeps
+  ansible.builtin.include_role:
+    name: andrewrothstein.unarchivedeps
+- name: Resolve platform specific vars
+  ansible.builtin.include_vars: '{{ item }}'
   with_first_found:
     - files:
         - '{{ ansible_distribution }}-{{ ansible_distribution_release }}.yml'
@@ -9,14 +12,15 @@
       skip: true
       paths:
         - '{{ role_path }}/vars'
-- name: mkdir -p {{ loki_install_dir }}
+- name: Mkdir -p {{ loki_install_dir }}
   become: true
   become_user: root
-  file:
+  ansible.builtin.file:
     path: '{{ loki_install_dir }}'
     state: directory
-    mode: 0755
-- loop: '{{ loki_apps }}'
+    mode: '755'
+- name: Installing loki programs
+  loop: '{{ loki_apps }}'
   loop_control:
     loop_var: loki_app
-  include_tasks: install-program.yml
+  ansible.builtin.include_tasks: install-program.yml

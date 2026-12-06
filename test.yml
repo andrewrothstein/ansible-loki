@@ -1,4 +1,13 @@
 ---
-- hosts: all
+- name: Testing andrewrothstein.loki
+  hosts: all
   roles:
-  - role: '{{ playbook_dir }}'
+    - role: '{{ playbook_dir }}'
+  tasks:
+    - name: Executing 'loki --version'
+      ansible.builtin.command: /usr/local/bin/loki --version
+      changed_when: false
+      register: loki_test_output
+    - name: Output from 'loki --version'
+      ansible.builtin.debug:
+        msg: '{{ loki_test_output.stdout }}'

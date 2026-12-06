@@ -1,42 +1,48 @@
 ---
-- name: resolving vars for {{ loki_app }} v{{ loki_ver }}
-  include_vars:
+- name: Resolving vars for {{ loki_app }} v{{ loki_ver }}
+  ansible.builtin.include_vars:
     file: install-vars.yml
-- name: looking for install in {{ loki_install_exe }}
+- name: Looking for install in {{ loki_install_exe }}
   become: true
-  stat:
+  ansible.builtin.stat:
     path: '{{ loki_install_exe }}'
   changed_when: false
   register: loki_binary
-- when: not loki_binary.stat.exists
+- name: Downloading and installing {{ loki_app }}
+  when: not loki_binary.stat.exists
   block:
-    - name: downloading {{ loki_url }} to {{ loki_tmp_archive }}
+    - name: Downloading {{ loki_url }} to {{ loki_tmp_archive }}
       become: true
       become_user: root
-      get_url:
+      ansible.builtin.get_url:
         url: '{{ loki_url }}'
         dest: '{{ loki_tmp_archive }}'
         checksum: '{{ loki_checksum }}'
-        mode: 0644
-    - name: unarchiving {{ loki_tmp_archive }} to {{ loki_install_dir }}
+        mode: '644'
+        timeout: 120
+      register: loki_download
+      until: loki_download is succeeded
+      retries: 5
+      delay: 15
+    - name: Unarchiving {{ loki_tmp_archive }} to {{ loki_install_dir }}
       become: true
       become_user: root
-      unarchive:
+      ansible.builtin.unarchive:
         remote_src: true
         src: '{{ loki_tmp_archive }}'
         dest: '{{ loki_install_dir }}'
         creates: '{{ loki_install_exe }}'
   always:
-    - name: rm -f {{ loki_tmp_archive }}
+    - name: Rm -f {{ loki_tmp_archive }}
       become: true
       become_user: root
-      file:
+      ansible.builtin.file:
         path: '{{ loki_tmp_archive }}'
         state: absent
-- name: linking {{ loki_link }} to {{ loki_install_exe }}
+- name: Linking {{ loki_link }} to {{ loki_install_exe }}
   become: true
   become_user: root
-  file:
+  ansible.builtin.file:
     src: '{{ loki_install_exe }}'
     dest: '{{ loki_link }}'
     state: link

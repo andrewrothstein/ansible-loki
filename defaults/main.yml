@@ -1,14 +1,20 @@
 ---
 # defaults file for loki
-loki_ver: 2.6.1
-loki_os: linux
-loki_arch: amd64
+loki_ver: 3.7.11
+loki_arch_map:
+  aarch64: arm64
+  arm64: arm64
+  armv7l: arm
+  x86_64: amd64
+loki_os: '{{ ansible_system | lower }}'
+loki_arch: '{{ loki_arch_map[ansible_architecture] }}'
 loki_parent_install_dir: /usr/local
 loki_mirror: https://github.com/grafana/loki/releases/download
+# upstream no longer publishes promtail binaries as of the 3.6 line;
+# add promtail back when pinning loki_ver to a version that has them
 loki_apps:
   - loki
   - loki-canary
-  - promtail
   - logcli
 loki_checksums:
   '2.6.1':
@@ -64,3 +70,560 @@ loki_checksums:
       darwin-arm64: sha256:81dafec9d6357fa3303bc3d913df45e11a364dbc2577fa6b948f2bd0620ab565
       # https://github.com/grafana/loki/releases/download/v2.6.1/logcli-windows-amd64.exe.zip
       windows-amd64: sha256:5cca9c2c498c50f07c6a5f6e9a8aa22ab9cfb480263f90f3c586b711b9964e0d
+  '2.7.7':
+    loki:
+      # https://github.com/grafana/loki/releases/download/v2.7.7/loki-linux-amd64.zip
+      linux-amd64: sha256:ee2f1b6fc0728335666a7f6529db342456e4082a21ca2c7ee490f688a3669862
+      # https://github.com/grafana/loki/releases/download/v2.7.7/loki-linux-arm.zip
+      linux-arm: sha256:c7e0f40a6df7cc685edc299e5f1628d5ad6b8745d4a274d6654792fc986e164e
+      # https://github.com/grafana/loki/releases/download/v2.7.7/loki-linux-arm64.zip
+      linux-arm64: sha256:a9a9c9591acb2dee5afb3c85f2c05afbfd1969554c89a7922dba53c97da8f92d
+      # https://github.com/grafana/loki/releases/download/v2.7.7/loki-darwin-amd64.zip
+      darwin-amd64: sha256:391f91040e321865ed75e1e1250eb38f2c4be22b7088a1d7ded479f7b4e6eb17
+      # https://github.com/grafana/loki/releases/download/v2.7.7/loki-darwin-arm64.zip
+      darwin-arm64: sha256:497bb7fce19647aa647165a6f4e5f74484f7dd0a79b3bab7915501a69f123d42
+      # https://github.com/grafana/loki/releases/download/v2.7.7/loki-windows-amd64.exe.zip
+      windows-amd64: sha256:b04921967adc9fb93e08e14a1308f2f1b923355f987f5dfe2f8f7a42c0971cef
+    loki-canary:
+      # https://github.com/grafana/loki/releases/download/v2.7.7/loki-canary-linux-amd64.zip
+      linux-amd64: sha256:0a700574d2aea490728bb6468a0e0a3c5b73595c3cab26c52a0bf69ba03fd49e
+      # https://github.com/grafana/loki/releases/download/v2.7.7/loki-canary-linux-arm.zip
+      linux-arm: sha256:3e9dc3e309c9130c8b8e7d8214833cce0384e4d1cee88012666ddafb96838104
+      # https://github.com/grafana/loki/releases/download/v2.7.7/loki-canary-linux-arm64.zip
+      linux-arm64: sha256:ef2195df00e760f29bc9538d682b9687f2f5dc69c33da86d40a797965a64022d
+      # https://github.com/grafana/loki/releases/download/v2.7.7/loki-canary-darwin-amd64.zip
+      darwin-amd64: sha256:2ee7c71546189c351b1638cfd6b2c03cbdeff705487f04e255b8d20423834913
+      # https://github.com/grafana/loki/releases/download/v2.7.7/loki-canary-darwin-arm64.zip
+      darwin-arm64: sha256:185af9596b0993039508b72a60c508945909f7b10547ea4e774242b576dcd272
+      # https://github.com/grafana/loki/releases/download/v2.7.7/loki-canary-windows-amd64.exe.zip
+      windows-amd64: sha256:4067ad92bf1e77a688fdabdc901a8d59784b432fe48ed1e5340498c6fa96e1c0
+    promtail:
+      # https://github.com/grafana/loki/releases/download/v2.7.7/promtail-linux-amd64.zip
+      linux-amd64: sha256:fdc18e6d2e25edc12c80258c6c7c8d5d101f62b9f4b7329fa0c6de8d9c74377d
+      # https://github.com/grafana/loki/releases/download/v2.7.7/promtail-linux-arm.zip
+      linux-arm: sha256:3b4fbbd6d12b31c795d0a2552c6acc636e6d4e1cfd1ea51d54eadf0e5a1068e5
+      # https://github.com/grafana/loki/releases/download/v2.7.7/promtail-linux-arm64.zip
+      linux-arm64: sha256:ab20c6f4da23753c84c80487006d7a25f4aba6b2ea752b60ad1f9c0568bcb00d
+      # https://github.com/grafana/loki/releases/download/v2.7.7/promtail-darwin-amd64.zip
+      darwin-amd64: sha256:efb6abbb303944fd05ba4f28b9b614e5d7a05807b669a698d8538880c8d1e48d
+      # https://github.com/grafana/loki/releases/download/v2.7.7/promtail-darwin-arm64.zip
+      darwin-arm64: sha256:f763def428b4ffa5eee80069a0969af088890aae0317baadd8613f97494c10e2
+      # https://github.com/grafana/loki/releases/download/v2.7.7/promtail-windows-amd64.exe.zip
+      windows-amd64: sha256:dd5be6903047ede00d053fe42f2992c3705a34613d21cc9bea1ad0d731d58b2d
+    logcli:
+      # https://github.com/grafana/loki/releases/download/v2.7.7/logcli-linux-amd64.zip
+      linux-amd64: sha256:fa893cd6281f21864ed7f51801974741694c90c69acc5d03326010f21389f547
+      # https://github.com/grafana/loki/releases/download/v2.7.7/logcli-linux-arm.zip
+      linux-arm: sha256:8c8bfe7cdad1b68979560d4be6af7d5413ba4db3e360a8d6221f012589f0212a
+      # https://github.com/grafana/loki/releases/download/v2.7.7/logcli-linux-arm64.zip
+      linux-arm64: sha256:825ee4d08ee0e7403464a21dd85904cbfa66c83874057d11f553941d1c2b2d7a
+      # https://github.com/grafana/loki/releases/download/v2.7.7/logcli-darwin-amd64.zip
+      darwin-amd64: sha256:ad702c52014c7ffca85827c30fe9791fef569506033826c5ac3ad4896f3751ee
+      # https://github.com/grafana/loki/releases/download/v2.7.7/logcli-darwin-arm64.zip
+      darwin-arm64: sha256:2e39105599f6c28949db509377b0d940e98433d30b2d05a3107c08fdc0129e9e
+      # https://github.com/grafana/loki/releases/download/v2.7.7/logcli-windows-amd64.exe.zip
+      windows-amd64: sha256:cf1c45f514c8238fb2bd3d0ab80d5e85bbb7e5459c76e81b2e7d551a666c7676
+  '2.8.11':
+    loki:
+      # https://github.com/grafana/loki/releases/download/v2.8.11/loki-linux-amd64.zip
+      linux-amd64: sha256:f0726eb302054a9357248114f853a7d585a6280b7c51aad95530e9aa862941e2
+      # https://github.com/grafana/loki/releases/download/v2.8.11/loki-linux-arm.zip
+      linux-arm: sha256:d000bc8cf165d341440de58fa265a5457aa462a14ee04ac17c0d16ec40e7d402
+      # https://github.com/grafana/loki/releases/download/v2.8.11/loki-linux-arm64.zip
+      linux-arm64: sha256:b12dc35c80cfb0c1fe2cc58f287cfec00f95e4571fd352734ccaa0a370209203
+      # https://github.com/grafana/loki/releases/download/v2.8.11/loki-darwin-amd64.zip
+      darwin-amd64: sha256:d36536ebd84562ce83e9343f153ebbf4e22f9206b801d529bac15a8fe027e737
+      # https://github.com/grafana/loki/releases/download/v2.8.11/loki-darwin-arm64.zip
+      darwin-arm64: sha256:0b99040a6fe5335e68a7a0bd794d2850cdd18dc03d0b8e017a90fbebf3aa7dc8
+      # https://github.com/grafana/loki/releases/download/v2.8.11/loki-windows-amd64.exe.zip
+      windows-amd64: sha256:bcd3c5cef67e84e7f006edda7d403674bc90cbaf51e81e0b8ee3083fedbde3d7
+    loki-canary:
+      # https://github.com/grafana/loki/releases/download/v2.8.11/loki-canary-linux-amd64.zip
+      linux-amd64: sha256:9a34897ca266369df177fda212e820e2d5a6c16f5a176013395ab4f38b861fd4
+      # https://github.com/grafana/loki/releases/download/v2.8.11/loki-canary-linux-arm.zip
+      linux-arm: sha256:5b06c1ce9c0a922ee283ae861d83fd16c1769c25552cb2c2f9663ece8411a142
+      # https://github.com/grafana/loki/releases/download/v2.8.11/loki-canary-linux-arm64.zip
+      linux-arm64: sha256:7c1d5afab1c52d2f73abe252a4417ea8b707a8deb9aced621217f8b848a57f55
+      # https://github.com/grafana/loki/releases/download/v2.8.11/loki-canary-darwin-amd64.zip
+      darwin-amd64: sha256:06d13575f47c55817964872141c9d1674aaf2451125346213eba2eb257291d9c
+      # https://github.com/grafana/loki/releases/download/v2.8.11/loki-canary-darwin-arm64.zip
+      darwin-arm64: sha256:2191e484af60fbd6b6e2f6a7e909f5eb292e4912aaf6babe64a8122c58c3928d
+      # https://github.com/grafana/loki/releases/download/v2.8.11/loki-canary-windows-amd64.exe.zip
+      windows-amd64: sha256:9b90f525c0e0e76b4bef3eec5762170a48ad8a4fc5458723b918d9cce17ea5d6
+    promtail:
+      # https://github.com/grafana/loki/releases/download/v2.8.11/promtail-linux-amd64.zip
+      linux-amd64: sha256:4a2a531df425c8c195ec574f13c4d4d95d194f4d95704f107cf159261a0b1f40
+      # https://github.com/grafana/loki/releases/download/v2.8.11/promtail-linux-arm.zip
+      linux-arm: sha256:2048ed1439250eadffc3a9b6bf519301f5da8364fdfd94dff26c223d6bf8ed9b
+      # https://github.com/grafana/loki/releases/download/v2.8.11/promtail-linux-arm64.zip
+      linux-arm64: sha256:34853a9aa9674e5b6fd25d20fabb5bcb8f5b236db8264c1ef72a751dae2197df
+      # https://github.com/grafana/loki/releases/download/v2.8.11/promtail-darwin-amd64.zip
+      darwin-amd64: sha256:d8b058db87345f63752a8e39130bb2a65b47a6bcb547f3931a8956846fc2180c
+      # https://github.com/grafana/loki/releases/download/v2.8.11/promtail-darwin-arm64.zip
+      darwin-arm64: sha256:5db0e13b4dd0e0564ad6df19a857d4d012e27162bf172bdc25ea65061e6fdad3
+      # https://github.com/grafana/loki/releases/download/v2.8.11/promtail-windows-amd64.exe.zip
+      windows-amd64: sha256:893e274f5ab872a08aa064e00434dca44a414bf348fd168f37da8f343c9a3a8d
+    logcli:
+      # https://github.com/grafana/loki/releases/download/v2.8.11/logcli-linux-amd64.zip
+      linux-amd64: sha256:b8e7cb7f5227f13d58060c0bf8e0a5fb35e8f9578fbf06c6a4b290c08a0568cc
+      # https://github.com/grafana/loki/releases/download/v2.8.11/logcli-linux-arm.zip
+      linux-arm: sha256:566de9fd19b1a966c5cd4e587c023e92e83dfb5a653444d76c2f9a1c882cd2b9
+      # https://github.com/grafana/loki/releases/download/v2.8.11/logcli-linux-arm64.zip
+      linux-arm64: sha256:0969eebd15ed298ee77c7b42d5aeebdd0f223d0f4089f7b2f13d42856f131f00
+      # https://github.com/grafana/loki/releases/download/v2.8.11/logcli-darwin-amd64.zip
+      darwin-amd64: sha256:13ad3ed0067a27e379cab139e1028300bfdf453c7a88943f26074da8965961f3
+      # https://github.com/grafana/loki/releases/download/v2.8.11/logcli-darwin-arm64.zip
+      darwin-arm64: sha256:e3decaf6cbf6716179d84fa6a796cdecf01aa46e8baa8b8e11dcbac1fd6201ac
+      # https://github.com/grafana/loki/releases/download/v2.8.11/logcli-windows-amd64.exe.zip
+      windows-amd64: sha256:ccd4de5bf6b2f8f5f62cf805c5c395ef3bb2a892d91283f80d20c46b1f484eba
+  '2.9.17':
+    loki:
+      # https://github.com/grafana/loki/releases/download/v2.9.17/loki-linux-amd64.zip
+      linux-amd64: sha256:15656803d27f66be91692e5a7056a14f18755c4bb524b9fe928da4c7db5f7b93
+      # https://github.com/grafana/loki/releases/download/v2.9.17/loki-linux-arm.zip
+      linux-arm: sha256:b5551899e77d94bf5c38f4003c3c68d2d0921333a2413deea7f62f329c960c5a
+      # https://github.com/grafana/loki/releases/download/v2.9.17/loki-linux-arm64.zip
+      linux-arm64: sha256:982737c17ff254e962d49297e29462b2cc5e773cf24241a25adf76fe2f829dfb
+      # https://github.com/grafana/loki/releases/download/v2.9.17/loki-darwin-amd64.zip
+      darwin-amd64: sha256:a910a8c8b418ed2c439cd1c9e7f5d55849889528adbc356a076db6059c124653
+      # https://github.com/grafana/loki/releases/download/v2.9.17/loki-darwin-arm64.zip
+      darwin-arm64: sha256:6415ce41ab206e592dccbac70a2024b4407dc6f0c2915f6e33965a86873cc79f
+      # https://github.com/grafana/loki/releases/download/v2.9.17/loki-windows-amd64.exe.zip
+      windows-amd64: sha256:50af726e9c60ebf58127e03242365139493b68de043053da57389c41aa7ffad3
+    loki-canary:
+      # https://github.com/grafana/loki/releases/download/v2.9.17/loki-canary-linux-amd64.zip
+      linux-amd64: sha256:12f17c285f96232aada11495ce1c0aa9635397f63f8e9ae70adc65c2ac12969b
+      # https://github.com/grafana/loki/releases/download/v2.9.17/loki-canary-linux-arm.zip
+      linux-arm: sha256:2fd5abbc78198e39e38d3316be9904dd809dab1cd6c6d92f0bab00ca0f723a5a
+      # https://github.com/grafana/loki/releases/download/v2.9.17/loki-canary-linux-arm64.zip
+      linux-arm64: sha256:2c0bf338bc9cf8e031c9ef9246ce80afd2e748c8f7edece02cbc93bca9e0f46c
+      # https://github.com/grafana/loki/releases/download/v2.9.17/loki-canary-darwin-amd64.zip
+      darwin-amd64: sha256:577e9ffbf5202a11016db0f010c7cce4b50b208454cf4a572d1a3a1e38c947a4
+      # https://github.com/grafana/loki/releases/download/v2.9.17/loki-canary-darwin-arm64.zip
+      darwin-arm64: sha256:133a9fc5edb64182115707e4207803fa963c5986555dc65c725ebc4317282dbb
+      # https://github.com/grafana/loki/releases/download/v2.9.17/loki-canary-windows-amd64.exe.zip
+      windows-amd64: sha256:62f02d0a7b503cbaa85a0b92e869920e927f3468c135a4ad15aa4ec92138158a
+    promtail:
+      # https://github.com/grafana/loki/releases/download/v2.9.17/promtail-linux-amd64.zip
+      linux-amd64: sha256:6d638ede95ed0da8c9c66547e8dbcfd99fc2bdf035d11bd188958d050f1b66b6
+      # https://github.com/grafana/loki/releases/download/v2.9.17/promtail-linux-arm.zip
+      linux-arm: sha256:ba1f709cc0aaa53d974a2373f7535687916684a841aebd0d45782f120049089a
+      # https://github.com/grafana/loki/releases/download/v2.9.17/promtail-linux-arm64.zip
+      linux-arm64: sha256:00cc73992a343e4cecd88610ab6a7ef1e3e00ebb1ba29b0cab96de8aecc03bad
+      # https://github.com/grafana/loki/releases/download/v2.9.17/promtail-darwin-amd64.zip
+      darwin-amd64: sha256:8798d8378a1f2b7be1318807a020d085c40cdfd0bfa0f6e997dd6190bcaa372a
+      # https://github.com/grafana/loki/releases/download/v2.9.17/promtail-darwin-arm64.zip
+      darwin-arm64: sha256:c1434809461624e8f90d48edab8656d61a91cff89a9b6c64b7c78454f9d3c927
+      # https://github.com/grafana/loki/releases/download/v2.9.17/promtail-windows-amd64.exe.zip
+      windows-amd64: sha256:86f58ecec61f994601e87227434e4f6538572446ebac0592e5cbe82ad1f1587a
+    logcli:
+      # https://github.com/grafana/loki/releases/download/v2.9.17/logcli-linux-amd64.zip
+      linux-amd64: sha256:008586aa4ff0ffa3d9fdf71647dd2533aab036e642e8f8faef4f4493b1d260b0
+      # https://github.com/grafana/loki/releases/download/v2.9.17/logcli-linux-arm.zip
+      linux-arm: sha256:24d49eb168c33517e5e449cd3c17d5f31b1e370068de24c6249307dc4abe4c72
+      # https://github.com/grafana/loki/releases/download/v2.9.17/logcli-linux-arm64.zip
+      linux-arm64: sha256:5ef543875124ceabd3a58b2848c7e65e7db9bccb005e7cb6e3c5e464916ed92d
+      # https://github.com/grafana/loki/releases/download/v2.9.17/logcli-darwin-amd64.zip
+      darwin-amd64: sha256:14183b47e119cdf49f3e253693477b213409c3ff1bf8493f9d538fe3e6b30afe
+      # https://github.com/grafana/loki/releases/download/v2.9.17/logcli-darwin-arm64.zip
+      darwin-arm64: sha256:ce879f078b49c3b5d3e8d4c21e0033b9423cf8371738a45f4495160e41140ee2
+      # https://github.com/grafana/loki/releases/download/v2.9.17/logcli-windows-amd64.exe.zip
+      windows-amd64: sha256:7bbc385eda60629cee6a4985e03cde592df97e0145d1309b773c79eca6ffda4a
+  '3.0.1':
+    loki:
+      # https://github.com/grafana/loki/releases/download/v3.0.1/loki-linux-amd64.zip
+      linux-amd64: sha256:e74fb7e933851ca2195ef788173198b8b6580ded919b6c65261591c909b7d36e
+      # https://github.com/grafana/loki/releases/download/v3.0.1/loki-linux-arm.zip
+      linux-arm: sha256:3e83f2233cbff3fd1f58d12f9e7248329d89caa3d50cd8c068caebfd0324533a
+      # https://github.com/grafana/loki/releases/download/v3.0.1/loki-linux-arm64.zip
+      linux-arm64: sha256:4785230345b51b0d69c53a3b6f9037cfebede0f48cffb0e7550c081579cd47fc
+      # https://github.com/grafana/loki/releases/download/v3.0.1/loki-darwin-amd64.zip
+      darwin-amd64: sha256:d1a714beea0e263693cf1fae61895f88b29c29ddb46761be10efc56abefb98cd
+      # https://github.com/grafana/loki/releases/download/v3.0.1/loki-darwin-arm64.zip
+      darwin-arm64: sha256:1b911d7634179a7ac0bf5d8600fa07411f596a2527026a8e9df5108d0e90663c
+      # https://github.com/grafana/loki/releases/download/v3.0.1/loki-windows-amd64.exe.zip
+      windows-amd64: sha256:a78d44902a0e29dbbaed3b54436ea17f192edd17cac15fcccca4975f8106ae2e
+    loki-canary:
+      # https://github.com/grafana/loki/releases/download/v3.0.1/loki-canary-linux-amd64.zip
+      linux-amd64: sha256:070f620b2bb2b6b5f5ba8ddf4acb2e24ee360659a205862ab1e134c3b0031773
+      # https://github.com/grafana/loki/releases/download/v3.0.1/loki-canary-linux-arm.zip
+      linux-arm: sha256:7ad8631d1fa052624ad81e96d133444cf81042150d28dfece7cf31fe2e944c62
+      # https://github.com/grafana/loki/releases/download/v3.0.1/loki-canary-linux-arm64.zip
+      linux-arm64: sha256:162f1164f18a0c6b39b2709d4b67daf982ca3a9991f1bcf900934240a299e2aa
+      # https://github.com/grafana/loki/releases/download/v3.0.1/loki-canary-darwin-amd64.zip
+      darwin-amd64: sha256:0747032ff534ad08c2330a3bf6d355127d144dbff569a9af18a4448d67fa57cf
+      # https://github.com/grafana/loki/releases/download/v3.0.1/loki-canary-darwin-arm64.zip
+      darwin-arm64: sha256:2d2f0fbfd1d87b00791273ae7562bff05dfbaca4a1c118fd8c8b2dd0182af663
+      # https://github.com/grafana/loki/releases/download/v3.0.1/loki-canary-windows-amd64.exe.zip
+      windows-amd64: sha256:568337c3a843f948aafc4d437a35c6ca8466be93ef3e1661e07746c1443075e9
+    promtail:
+      # https://github.com/grafana/loki/releases/download/v3.0.1/promtail-linux-amd64.zip
+      linux-amd64: sha256:a4126720d64c7e2eb39858cff9cfec19c273cbf2167bac09ba53df01ae3eadbc
+      # https://github.com/grafana/loki/releases/download/v3.0.1/promtail-linux-arm.zip
+      linux-arm: sha256:cbdc9b66b1e1ff27d8cd0733fc082b7dd9a49e8dc934168338608df35f01d302
+      # https://github.com/grafana/loki/releases/download/v3.0.1/promtail-linux-arm64.zip
+      linux-arm64: sha256:511d3b48c03a7334d13cb0de77dc6a5b87fc8e7b83e3882fad021593d594c8cd
+      # https://github.com/grafana/loki/releases/download/v3.0.1/promtail-darwin-amd64.zip
+      darwin-amd64: sha256:8cce4fef750d2692503a241ce6e0b2d48a9c9ad7c2295fcaf8ab6a323379fb44
+      # https://github.com/grafana/loki/releases/download/v3.0.1/promtail-darwin-arm64.zip
+      darwin-arm64: sha256:87c48b7bbea8b4fa3e9a9a8d76ce91b64141d986ff2131cd5757e3e8df828dcd
+      # https://github.com/grafana/loki/releases/download/v3.0.1/promtail-windows-amd64.exe.zip
+      windows-amd64: sha256:7bf77f6004d27820ed1becb9b8e81b550bd25ba4017417b2c10213f00be2788a
+    logcli:
+      # https://github.com/grafana/loki/releases/download/v3.0.1/logcli-linux-amd64.zip
+      linux-amd64: sha256:d135b1e9c631a8c46f702397801f4627227dc703520b0b9f35c451b868884163
+      # https://github.com/grafana/loki/releases/download/v3.0.1/logcli-linux-arm.zip
+      linux-arm: sha256:7630eb91830784e856f254ba99a8879083b39994897db0bdb8fd1bf1dd03baed
+      # https://github.com/grafana/loki/releases/download/v3.0.1/logcli-linux-arm64.zip
+      linux-arm64: sha256:10a9fd90bab6188dab5a9fdd37cdfc47d69bbae14c4b57f3a8fed64787d3c1e2
+      # https://github.com/grafana/loki/releases/download/v3.0.1/logcli-darwin-amd64.zip
+      darwin-amd64: sha256:77421b94629e557bbb2e26b32298bcc8c55b553523012926fbe240c3bdc70afa
+      # https://github.com/grafana/loki/releases/download/v3.0.1/logcli-darwin-arm64.zip
+      darwin-arm64: sha256:266183272754ba8fb8726cf2c124c86f7c809a08f8ad223416bc4f4002001bdd
+      # https://github.com/grafana/loki/releases/download/v3.0.1/logcli-windows-amd64.exe.zip
+      windows-amd64: sha256:ea972bc5f8e623c8dc9289c6d4393c0961bc8a8d3ae5d535f08232757f487fbb
+  '3.1.2':
+    loki:
+      # https://github.com/grafana/loki/releases/download/v3.1.2/loki-linux-amd64.zip
+      linux-amd64: sha256:a53ab95c4957581ca3a4087ae98f744c50157da90df8471ade75a9ec2ee3ec66
+      # https://github.com/grafana/loki/releases/download/v3.1.2/loki-linux-arm.zip
+      linux-arm: sha256:9ea58c2b5a42e050c09176620fea5bb2c2aa15f00b625cf7cfb8af525e553ca2
+      # https://github.com/grafana/loki/releases/download/v3.1.2/loki-linux-arm64.zip
+      linux-arm64: sha256:8d7f6bd1b16eb7a1622a142467c5a4dc6002fbbb52b68340d6004ffc7fdf64dd
+      # https://github.com/grafana/loki/releases/download/v3.1.2/loki-darwin-amd64.zip
+      darwin-amd64: sha256:eee5a68781bbe1047c197027c697fefa16b848aec0d7e30d0f66cbc84d24f1af
+      # https://github.com/grafana/loki/releases/download/v3.1.2/loki-darwin-arm64.zip
+      darwin-arm64: sha256:30a4f746a195c15f6e9ae16a800548f6ea0126a17594ddfac333d9ce677ba8b2
+      # https://github.com/grafana/loki/releases/download/v3.1.2/loki-windows-amd64.exe.zip
+      windows-amd64: sha256:57c4c34d8ee0bff6d33bcae1221390cb6309ca080f6601b4efd1792f24a89614
+    loki-canary:
+      # https://github.com/grafana/loki/releases/download/v3.1.2/loki-canary-linux-amd64.zip
+      linux-amd64: sha256:51e802f31e056263b500d32a0e6bb6ef89bed518d45818851260a9789a0e3e36
+      # https://github.com/grafana/loki/releases/download/v3.1.2/loki-canary-linux-arm.zip
+      linux-arm: sha256:194d3f13412643f420d2da539cd8d21c1eb4a467b50db8b6944de2a9342f5701
+      # https://github.com/grafana/loki/releases/download/v3.1.2/loki-canary-linux-arm64.zip
+      linux-arm64: sha256:fe14c269210990d209bc15ff5c9565a21acd3d2e1d099d38f4356a330f5b4993
+      # https://github.com/grafana/loki/releases/download/v3.1.2/loki-canary-darwin-amd64.zip
+      darwin-amd64: sha256:e3628effcbdec93f940fa1ee35c434342d077dd506bfbb89479e27f45a6d4f77
+      # https://github.com/grafana/loki/releases/download/v3.1.2/loki-canary-darwin-arm64.zip
+      darwin-arm64: sha256:691d31ae44ae19fa93ecf6aae6e6511bfe7ed63dab0464ee83c832a8a3c06223
+      # https://github.com/grafana/loki/releases/download/v3.1.2/loki-canary-windows-amd64.exe.zip
+      windows-amd64: sha256:6a767b63322c64a0261d0eb0b9aea789b82b8e9c71d1b92a3bf131ebfef498b2
+    promtail:
+      # https://github.com/grafana/loki/releases/download/v3.1.2/promtail-linux-amd64.zip
+      linux-amd64: sha256:15b20f984f22478582f93880f106ce81aaad05ac05472a9287f0a9ada19c5f59
+      # https://github.com/grafana/loki/releases/download/v3.1.2/promtail-linux-arm.zip
+      linux-arm: sha256:3bdd4949476fb90daf17d642d87aab99d33a4dbc0bccc9b7c0ccf88835f16226
+      # https://github.com/grafana/loki/releases/download/v3.1.2/promtail-linux-arm64.zip
+      linux-arm64: sha256:c093fcd3e0b216191905f7fa699a5904ee48681bb6971f59a9c4f0c8a9b70521
+      # https://github.com/grafana/loki/releases/download/v3.1.2/promtail-darwin-amd64.zip
+      darwin-amd64: sha256:869958162d7a1ecdd47611a3295154d40dec8a0987287f69521d387721ed76c8
+      # https://github.com/grafana/loki/releases/download/v3.1.2/promtail-darwin-arm64.zip
+      darwin-arm64: sha256:65594f1cac4d58676dadff0bbc8c293e3825cafed8a6db231706b8939a28a72c
+      # https://github.com/grafana/loki/releases/download/v3.1.2/promtail-windows-amd64.exe.zip
+      windows-amd64: sha256:ca8610632d1bd3bab4d1303682b5f1511670dde4edc9206c1a9283071d836470
+    logcli:
+      # https://github.com/grafana/loki/releases/download/v3.1.2/logcli-linux-amd64.zip
+      linux-amd64: sha256:8edf710572e9554d3f553b6765ce730a4cf4109d00dbb4a5e1da065748225d33
+      # https://github.com/grafana/loki/releases/download/v3.1.2/logcli-linux-arm.zip
+      linux-arm: sha256:53f6774d587eaf181358050b8f5fc9ca88b0f4a04fa85d085d38d23aa32d29b6
+      # https://github.com/grafana/loki/releases/download/v3.1.2/logcli-linux-arm64.zip
+      linux-arm64: sha256:1c07d55b6c2a421891248fd4f30296d2fb9d42896edebe023906c6c9741339a9
+      # https://github.com/grafana/loki/releases/download/v3.1.2/logcli-darwin-amd64.zip
+      darwin-amd64: sha256:98d07e84e0db8bbade1d8fabbc9de1df75c9c6da8ab72c2ff8be33b65b139ff8
+      # https://github.com/grafana/loki/releases/download/v3.1.2/logcli-darwin-arm64.zip
+      darwin-arm64: sha256:221ba5bb82e69e8cbc9bd388c7e2c84a3485e52a02c1f66516f52ecbdbc05006
+      # https://github.com/grafana/loki/releases/download/v3.1.2/logcli-windows-amd64.exe.zip
+      windows-amd64: sha256:a7abbe4646621d8f9cdaadc1dd23dfda5cf99dad306d27bef64cd91652cdff96
+  '3.2.2':
+    loki:
+      # https://github.com/grafana/loki/releases/download/v3.2.2/loki-linux-amd64.zip
+      linux-amd64: sha256:8e9cd1eb34828b227951e6e60b461d88cde961379193532a16408f8838e7b023
+      # https://github.com/grafana/loki/releases/download/v3.2.2/loki-linux-arm.zip
+      linux-arm: sha256:9379501e2ba92baa6da07fa1e641cd80446feaf3c9eaf9bfe7077d251db08f2b
+      # https://github.com/grafana/loki/releases/download/v3.2.2/loki-linux-arm64.zip
+      linux-arm64: sha256:b2916c55069dfe344ae6a7e6b2a59c7a1c69b45627f660af527898701f734021
+      # https://github.com/grafana/loki/releases/download/v3.2.2/loki-darwin-amd64.zip
+      darwin-amd64: sha256:b261b411b827f62d312b0384ff016faa537d5d6dffd95d0061e2b017f976caac
+      # https://github.com/grafana/loki/releases/download/v3.2.2/loki-darwin-arm64.zip
+      darwin-arm64: sha256:c6d2236cd89295eb4202d50f58814adf73c0dee4ee8693182f405a66caf5299f
+      # https://github.com/grafana/loki/releases/download/v3.2.2/loki-windows-amd64.exe.zip
+      windows-amd64: sha256:b7febaf1fe7656ead95c133c5ed1ea43879f50188a1631b605959465fe14ab42
+    loki-canary:
+      # https://github.com/grafana/loki/releases/download/v3.2.2/loki-canary-linux-amd64.zip
+      linux-amd64: sha256:015b814756d7a3d8092ae950142329ccf82d3daf8ce72bd6a42a029a4c4783b7
+      # https://github.com/grafana/loki/releases/download/v3.2.2/loki-canary-linux-arm.zip
+      linux-arm: sha256:37e7370c69d0593ccb6af853f0be1013942828b9f3c6dac9b6965f22cf21faa0
+      # https://github.com/grafana/loki/releases/download/v3.2.2/loki-canary-linux-arm64.zip
+      linux-arm64: sha256:b623004ef8b9efa5415500e2c33521bd3dd5c7dfe84268c403701d5948c52e38
+      # https://github.com/grafana/loki/releases/download/v3.2.2/loki-canary-darwin-amd64.zip
+      darwin-amd64: sha256:fc9502ac094fca82ca23e113c3312b452354f39c79fb2148b8a64939d619f0c0
+      # https://github.com/grafana/loki/releases/download/v3.2.2/loki-canary-darwin-arm64.zip
+      darwin-arm64: sha256:80baccccb81e2833a1d6387d4d9fc97bc4ef7625c8d65730489223301c8f65ba
+      # https://github.com/grafana/loki/releases/download/v3.2.2/loki-canary-windows-amd64.exe.zip
+      windows-amd64: sha256:7cfb62ee6e04686ef3a4b042482bc143b42961c5330a9d5f286368fd409021e6
+    promtail:
+      # https://github.com/grafana/loki/releases/download/v3.2.2/promtail-linux-amd64.zip
+      linux-amd64: sha256:d1d9ed1ef7836a4c961d79ed49763c3f8a4037f373489e3a26d013c5fd823d70
+      # https://github.com/grafana/loki/releases/download/v3.2.2/promtail-linux-arm.zip
+      linux-arm: sha256:919c8b0833cbeb7cf51668f8b927b9a0564ae1631530c2387f33f9f0228835c3
+      # https://github.com/grafana/loki/releases/download/v3.2.2/promtail-linux-arm64.zip
+      linux-arm64: sha256:3a4257c9be31daeedb190b6f714088aff545c91086837ccde7deb97efe8abed4
+      # https://github.com/grafana/loki/releases/download/v3.2.2/promtail-darwin-amd64.zip
+      darwin-amd64: sha256:b6b2d8ca958d4e97f7a9016270ebc27178e17d145886327afd3d616614d5ec9b
+      # https://github.com/grafana/loki/releases/download/v3.2.2/promtail-darwin-arm64.zip
+      darwin-arm64: sha256:b578807ec2b72c0804a4d43cf51cf8b021237c41d848e44bf0fed4906c686066
+      # https://github.com/grafana/loki/releases/download/v3.2.2/promtail-windows-amd64.exe.zip
+      windows-amd64: sha256:31d8fc2a27fce4fc466a805e7690ba95f60d44e75f2737df5e56045870f0fe88
+    logcli:
+      # https://github.com/grafana/loki/releases/download/v3.2.2/logcli-linux-amd64.zip
+      linux-amd64: sha256:57d73139f34b375acb8a9cec521705172ef0f401ad4f65b545df3e6bd6f5165e
+      # https://github.com/grafana/loki/releases/download/v3.2.2/logcli-linux-arm.zip
+      linux-arm: sha256:c92a85745f31c4cb427e3923ae6bfe92f0fba57f8d5bc316d89564a4a7a4acd9
+      # https://github.com/grafana/loki/releases/download/v3.2.2/logcli-linux-arm64.zip
+      linux-arm64: sha256:75b9a19da45fad8e77d89b5077249ef7ddb28041b74367d5ecf1a4057bcac430
+      # https://github.com/grafana/loki/releases/download/v3.2.2/logcli-darwin-amd64.zip
+      darwin-amd64: sha256:1d97f60db8a5b8985810a6e681f484dfce925e34c647fe88632b6511b8b48106
+      # https://github.com/grafana/loki/releases/download/v3.2.2/logcli-darwin-arm64.zip
+      darwin-arm64: sha256:41c80882e5a516253842f28cfc4dc0336fcce38b326aea495c8f1bf421612bd5
+      # https://github.com/grafana/loki/releases/download/v3.2.2/logcli-windows-amd64.exe.zip
+      windows-amd64: sha256:d5538140ee6e685e58a98d5cf8f20931cff6da19907a12919f11dc774aec371d
+  '3.3.4':
+    loki:
+      # https://github.com/grafana/loki/releases/download/v3.3.4/loki-linux-amd64.zip
+      linux-amd64: sha256:8d59b982f54b2d4abd7ea54af5ea8568803f20582d41d4ec764a02295e0feb07
+      # https://github.com/grafana/loki/releases/download/v3.3.4/loki-linux-arm.zip
+      linux-arm: sha256:22a1c87c54ace7bce1928ff0c7d4c9a1c8b145ae256984a3d48b1b4b00e91487
+      # https://github.com/grafana/loki/releases/download/v3.3.4/loki-linux-arm64.zip
+      linux-arm64: sha256:357bb20c24f51cdf5e0f9e3f7441a694f35c49b84c7fb4c23b2dabeaa79ccc83
+      # https://github.com/grafana/loki/releases/download/v3.3.4/loki-darwin-amd64.zip
+      darwin-amd64: sha256:c8ae0954a1ee11bd67163d049a76c7f35e2195038f16a46d7ff827ae2e3a2c0f
+      # https://github.com/grafana/loki/releases/download/v3.3.4/loki-darwin-arm64.zip
+      darwin-arm64: sha256:2024a4cf4c3d2cc696114857e70a8ee782e31dcd4159521f04840cc97807704e
+      # https://github.com/grafana/loki/releases/download/v3.3.4/loki-windows-amd64.exe.zip
+      windows-amd64: sha256:f901f84ba2765392c2b80600150cad0eec879b6d7085e64192babc8afcc8bcce
+    loki-canary:
+      # https://github.com/grafana/loki/releases/download/v3.3.4/loki-canary-linux-amd64.zip
+      linux-amd64: sha256:aefbf1d159784ec241148b26fddb0fa8c8f7a78bb573943e611f2fb45adf0227
+      # https://github.com/grafana/loki/releases/download/v3.3.4/loki-canary-linux-arm.zip
+      linux-arm: sha256:5be2300172d6026197e9316a89b779db60cf5c64b8cc188eb2f891331f9b1cae
+      # https://github.com/grafana/loki/releases/download/v3.3.4/loki-canary-linux-arm64.zip
+      linux-arm64: sha256:8f4692458572d6dca60239e2531466147c9cb6e72640f7a83937f0480acc760a
+      # https://github.com/grafana/loki/releases/download/v3.3.4/loki-canary-darwin-amd64.zip
+      darwin-amd64: sha256:d70383482aefe18e846ddc46297f6b4c8981dc316a2caa7de4f3fba3d63e743a
+      # https://github.com/grafana/loki/releases/download/v3.3.4/loki-canary-darwin-arm64.zip
+      darwin-arm64: sha256:197d18e74d49327c5b156843c00450a2de8e4048880b8d99b8912e0ad19d13bc
+      # https://github.com/grafana/loki/releases/download/v3.3.4/loki-canary-windows-amd64.exe.zip
+      windows-amd64: sha256:a75fcab216f5930a6549a197764b11e9db7563829a92bc3c1b8f2020fc6c48d1
+    promtail:
+      # https://github.com/grafana/loki/releases/download/v3.3.4/promtail-linux-amd64.zip
+      linux-amd64: sha256:51197293b2f3f586a54ad59d23f70bc84c105f056846d45f26271f5e0a392072
+      # https://github.com/grafana/loki/releases/download/v3.3.4/promtail-linux-arm.zip
+      linux-arm: sha256:45ee430f266d95abfc2cacac8ccfc9ee298017a8b0a1f6c0c8a72cfc7360ddbc
+      # https://github.com/grafana/loki/releases/download/v3.3.4/promtail-linux-arm64.zip
+      linux-arm64: sha256:a043af619240f565f11f03f11ed30b16e4214f4ca6d0d0cc359708d7f41629d0
+      # https://github.com/grafana/loki/releases/download/v3.3.4/promtail-darwin-amd64.zip
+      darwin-amd64: sha256:2e6524542c7ee2c2ff74597fe8b9267c6589e2ee06bb7744c01c022ddba9073a
+      # https://github.com/grafana/loki/releases/download/v3.3.4/promtail-darwin-arm64.zip
+      darwin-arm64: sha256:8abadd9d0c4ba0fb6dfe965d3e2d08a1018e8d3b4775e61c11ba5aad3c1f84ca
+      # https://github.com/grafana/loki/releases/download/v3.3.4/promtail-windows-amd64.exe.zip
+      windows-amd64: sha256:c58a18177b0b6ade3c06fa94bff1c1c5614dc8b7eff3f305745e564149488602
+    logcli:
+      # https://github.com/grafana/loki/releases/download/v3.3.4/logcli-linux-amd64.zip
+      linux-amd64: sha256:8d646fbc904cd11dece6835efa35dda2877a1ce255f201339d15c352cc86fa01
+      # https://github.com/grafana/loki/releases/download/v3.3.4/logcli-linux-arm.zip
+      linux-arm: sha256:a824118d395b742b6380c5e23105bb981af170df3be2bd37d8ba950fdf677d69
+      # https://github.com/grafana/loki/releases/download/v3.3.4/logcli-linux-arm64.zip
+      linux-arm64: sha256:3548f008f5a6fb727fbe3e59c39fd5b30c7822f6e95a495d5b8df7f0abaf4df7
+      # https://github.com/grafana/loki/releases/download/v3.3.4/logcli-darwin-amd64.zip
+      darwin-amd64: sha256:a728d475eb5403572b3a117aae558bd262c824e1baa90108eea88bfe41b316e3
+      # https://github.com/grafana/loki/releases/download/v3.3.4/logcli-darwin-arm64.zip
+      darwin-arm64: sha256:cb3db9db2c48f235e44d659d99a45a94b694b4cde361d7e6c05c15df2e93cb24
+      # https://github.com/grafana/loki/releases/download/v3.3.4/logcli-windows-amd64.exe.zip
+      windows-amd64: sha256:4dbf618082b81949ed5eac488b8509144f987dc06ed1a4127dc3d98b6a370eb3
+  '3.4.6':
+    loki:
+      # https://github.com/grafana/loki/releases/download/v3.4.6/loki-linux-amd64.zip
+      linux-amd64: sha256:8edafba14d0813112013d122492061c7701974ffc3640845d85f2348cd4928ca
+      # https://github.com/grafana/loki/releases/download/v3.4.6/loki-linux-arm.zip
+      linux-arm: sha256:7ecee6b5e737c7b1d2f348692078a8e45122f11aff467e2d7b66d55549e8115d
+      # https://github.com/grafana/loki/releases/download/v3.4.6/loki-linux-arm64.zip
+      linux-arm64: sha256:e8d34955e48d8b7ef9ce7f970ff37a09e12dd1673064a3b5ae491df2463eb987
+      # https://github.com/grafana/loki/releases/download/v3.4.6/loki-darwin-amd64.zip
+      darwin-amd64: sha256:773e8210ff76f28fb354acf81285bef2675b71063024f1dd87d0b2da84d24228
+      # https://github.com/grafana/loki/releases/download/v3.4.6/loki-darwin-arm64.zip
+      darwin-arm64: sha256:d46a9fa6dca97740c3f748c6d652d89d3c397d72af4d0ff4634fa530e48027f2
+      # https://github.com/grafana/loki/releases/download/v3.4.6/loki-windows-amd64.exe.zip
+      windows-amd64: sha256:f7b7d2d4ab0f10b93c640ce7834564485ac82a029b502be4e06494e28b790a26
+    loki-canary:
+      # https://github.com/grafana/loki/releases/download/v3.4.6/loki-canary-linux-amd64.zip
+      linux-amd64: sha256:99504db60c4e8aaf8c18f5897fd9b86d56843ee1328fe1f3816471c566e0d817
+      # https://github.com/grafana/loki/releases/download/v3.4.6/loki-canary-linux-arm.zip
+      linux-arm: sha256:f18d97d2ec05b8b445d5b2f982f261750603d201f84b99f25922c981e0e2ba78
+      # https://github.com/grafana/loki/releases/download/v3.4.6/loki-canary-linux-arm64.zip
+      linux-arm64: sha256:905db4521b7ae1747d4f0b933fd5d2053506fe2a62760ccac6ba6269a79b19c0
+      # https://github.com/grafana/loki/releases/download/v3.4.6/loki-canary-darwin-amd64.zip
+      darwin-amd64: sha256:77b856c4c01f5ecc90e1693197c861a3253f3e7715ab29e66ed6dcbe61b66fef
+      # https://github.com/grafana/loki/releases/download/v3.4.6/loki-canary-darwin-arm64.zip
+      darwin-arm64: sha256:8a1d9dcc1b8514de9563b705a128ad7c32d9977fa53a92b571ef3b369c5f51d8
+      # https://github.com/grafana/loki/releases/download/v3.4.6/loki-canary-windows-amd64.exe.zip
+      windows-amd64: sha256:8be1f4e30b300983c7abb5effdfc61eb2fe446802380754a12ea9b2bcb04d629
+    promtail:
+      # https://github.com/grafana/loki/releases/download/v3.4.6/promtail-linux-amd64.zip
+      linux-amd64: sha256:f23c019b04a6f5d569f82abc0b825459e1d07525f4bf33486c62de8df2d2ca95
+      # https://github.com/grafana/loki/releases/download/v3.4.6/promtail-linux-arm.zip
+      linux-arm: sha256:92dc63f938a89faef173ce9fd077e9db7c61a0b8c364149055660b42e3757136
+      # https://github.com/grafana/loki/releases/download/v3.4.6/promtail-linux-arm64.zip
+      linux-arm64: sha256:29744109ef88fbe6f3e5dca739a620aec8e58631fe42907d6e77740f690dfdc0
+      # https://github.com/grafana/loki/releases/download/v3.4.6/promtail-darwin-amd64.zip
+      darwin-amd64: sha256:7e66f5a36c16c2aae37bfe7e92fb0ae21963e0cf37952cddc340aa3b3c4341da
+      # https://github.com/grafana/loki/releases/download/v3.4.6/promtail-darwin-arm64.zip
+      darwin-arm64: sha256:3eb5f48eba90c81db8811a646811543569b049cce13e5b02ff007869efdcc5b7
+      # https://github.com/grafana/loki/releases/download/v3.4.6/promtail-windows-amd64.exe.zip
+      windows-amd64: sha256:fde63137a5d5b852c48560576062c52fe8f700ed866248443a29ce1ba326caca
+    logcli:
+      # https://github.com/grafana/loki/releases/download/v3.4.6/logcli-linux-amd64.zip
+      linux-amd64: sha256:3fc1da1dec658e967812f7f13691405ce3c29d7442756a9d17df882b38f62e34
+      # https://github.com/grafana/loki/releases/download/v3.4.6/logcli-linux-arm.zip
+      linux-arm: sha256:28b717095b927352cbbcc7d46b9d93c2400829cf4e76c435f59f4893f11bebac
+      # https://github.com/grafana/loki/releases/download/v3.4.6/logcli-linux-arm64.zip
+      linux-arm64: sha256:4f6ad89afdd98fc48c131f44b44937343d99b854e226a16543018b05b1ee6cc2
+      # https://github.com/grafana/loki/releases/download/v3.4.6/logcli-darwin-amd64.zip
+      darwin-amd64: sha256:830df42ef1cb84be4bdd3793cf6ff76c44b98b837b579e8a9c08b5e4c383b825
+      # https://github.com/grafana/loki/releases/download/v3.4.6/logcli-darwin-arm64.zip
+      darwin-arm64: sha256:fd15041d458ac3034809be2f98bb2558c7b798e06539102aff8bcc9118bae1d4
+      # https://github.com/grafana/loki/releases/download/v3.4.6/logcli-windows-amd64.exe.zip
+      windows-amd64: sha256:a4c84c9f14d6f3ef0fc34817ca3568e101d238912eede5793a577b6fe27ffafa
+  '3.5.12':
+    loki:
+      # https://github.com/grafana/loki/releases/download/v3.5.12/loki-linux-amd64.zip
+      linux-amd64: sha256:a4c8d6a85e0c7f72bf022eb7fd09331ed2d80c7b3eb57c88633715db8f750443
+      # https://github.com/grafana/loki/releases/download/v3.5.12/loki-linux-arm.zip
+      linux-arm: sha256:25c047c9f3bcfbf17c3e3a8818315576df728678365ea26ddc62782cd89d7e89
+      # https://github.com/grafana/loki/releases/download/v3.5.12/loki-linux-arm64.zip
+      linux-arm64: sha256:077730076b64a196c7b99d5af26de961734406f6cef3aff27381e75c215435a6
+      # https://github.com/grafana/loki/releases/download/v3.5.12/loki-darwin-amd64.zip
+      darwin-amd64: sha256:0dc4336a725ea1edeb8564c3dc46a288cf207482293c995e9ec05354442868b3
+      # https://github.com/grafana/loki/releases/download/v3.5.12/loki-darwin-arm64.zip
+      darwin-arm64: sha256:53f9cd7c5eb4490c5a029cf4aa25d1713a963015c9a4fbe46dfa2643e1f28c73
+      # https://github.com/grafana/loki/releases/download/v3.5.12/loki-windows-amd64.exe.zip
+      windows-amd64: sha256:249b4d407d42772b154fe5b7ed0aad5e8fd130506f996800134630420fb31894
+    loki-canary:
+      # https://github.com/grafana/loki/releases/download/v3.5.12/loki-canary-linux-amd64.zip
+      linux-amd64: sha256:ee0fa796149337e1a728af5015bf096b9607401bcda00804ea2cb8609ace41c5
+      # https://github.com/grafana/loki/releases/download/v3.5.12/loki-canary-linux-arm.zip
+      linux-arm: sha256:aac2a94aa4d48ef94b20a54d9ec66cff0ee385078b472a57009e6e29e7b9c6de
+      # https://github.com/grafana/loki/releases/download/v3.5.12/loki-canary-linux-arm64.zip
+      linux-arm64: sha256:7cb5631a8556ccb98edc838d71bdac10b18a28a1eb162a2cbd215a03e3629fb9
+      # https://github.com/grafana/loki/releases/download/v3.5.12/loki-canary-darwin-amd64.zip
+      darwin-amd64: sha256:9bfd494ca03388117b7c31c11ca7be5356eee767576c357e49c7b89afd8c5384
+      # https://github.com/grafana/loki/releases/download/v3.5.12/loki-canary-darwin-arm64.zip
+      darwin-arm64: sha256:f53c2ad253ea684feb2f0dd5559b56f6947fd010ea32633b46108bedc99047c6
+      # https://github.com/grafana/loki/releases/download/v3.5.12/loki-canary-windows-amd64.exe.zip
+      windows-amd64: sha256:381829d764fc0c5ffdfba6eda12865c4b061009a1f96e8423712c415624e0c99
+    promtail:
+      # https://github.com/grafana/loki/releases/download/v3.5.12/promtail-linux-amd64.zip
+      linux-amd64: sha256:4414e21fb505a44f6be62f2f50c7ad2127f095d9d521e131239c5bdefded67af
+      # https://github.com/grafana/loki/releases/download/v3.5.12/promtail-linux-arm.zip
+      linux-arm: sha256:ab63e2527473cc3e5f0720d79b594ab74347ca22b7ca9409791beb3970f8dfdb
+      # https://github.com/grafana/loki/releases/download/v3.5.12/promtail-linux-arm64.zip
+      linux-arm64: sha256:d4ac9c331f17294acec22880dd3cac71ebd472d04f1721571f4dc5b9fecdece5
+      # https://github.com/grafana/loki/releases/download/v3.5.12/promtail-darwin-amd64.zip
+      darwin-amd64: sha256:db6b8ea48aee89f9d7270d41677f297e432c9d703f2c91399b79f979992ce980
+      # https://github.com/grafana/loki/releases/download/v3.5.12/promtail-darwin-arm64.zip
+      darwin-arm64: sha256:37746815c2a4284ae5f80f72a767e3cd9121a271a736f07193b5c1d56a7ae8e8
+      # https://github.com/grafana/loki/releases/download/v3.5.12/promtail-windows-amd64.exe.zip
+      windows-amd64: sha256:9bf3c4e28ede65304bc99db1d8243d337d0814ecc0800fcff573742b17544693
+    logcli:
+      # https://github.com/grafana/loki/releases/download/v3.5.12/logcli-linux-amd64.zip
+      linux-amd64: sha256:2732b2b42408139c20fb365f613f9d89410d4bdbfda151251e33e7e916e3b1b4
+      # https://github.com/grafana/loki/releases/download/v3.5.12/logcli-linux-arm.zip
+      linux-arm: sha256:a419facb353431cf82cbf3778d1a08d3b90a1bd139e305a1994a7e2b1221da71
+      # https://github.com/grafana/loki/releases/download/v3.5.12/logcli-linux-arm64.zip
+      linux-arm64: sha256:15538f2ab86fab0103ed17afce2d620a62b0f3e53a27df9c2134eaf1f63dc80a
+      # https://github.com/grafana/loki/releases/download/v3.5.12/logcli-darwin-amd64.zip
+      darwin-amd64: sha256:241e20cac75476a07a13c7bf865d206e23022de786c97b1ea502d92a0132d157
+      # https://github.com/grafana/loki/releases/download/v3.5.12/logcli-darwin-arm64.zip
+      darwin-arm64: sha256:2fc3dd42210fc6ce0d0142bf89e0f8fcc1a818484ccb9858d2180a956d5b0071
+      # https://github.com/grafana/loki/releases/download/v3.5.12/logcli-windows-amd64.exe.zip
+      windows-amd64: sha256:2c7f790e6048eb9daacdb74739379dbf424edfe79f5d71e03809b8b32dad41c8
+  '3.6.23':
+    loki:
+      # https://github.com/grafana/loki/releases/download/v3.6.23/loki-linux-amd64.zip
+      linux-amd64: sha256:86aa397770d48d478e244ac80fa7fbd27637cce3c4c3cbd09c0947d5bc6457d5
+      # https://github.com/grafana/loki/releases/download/v3.6.23/loki-linux-arm.zip
+      linux-arm: sha256:a0e061fd8031c1a164e0311825bff917732de3bf54f3937d213a1ba21b5ed825
+      # https://github.com/grafana/loki/releases/download/v3.6.23/loki-linux-arm64.zip
+      linux-arm64: sha256:4d8e06a7b8ef05f1bcd5fa1661075f3660058c6221859ad5197bc6b36ba2843b
+      # https://github.com/grafana/loki/releases/download/v3.6.23/loki-darwin-amd64.zip
+      darwin-amd64: sha256:17d17fe1488fbb86d2e0ea238196c532a60770e8572d50cd4f7bb90ad1e9457e
+      # https://github.com/grafana/loki/releases/download/v3.6.23/loki-darwin-arm64.zip
+      darwin-arm64: sha256:2f833f0f41d6507c1450a868e3539ed0bf0fc77849c2ac4ce1d4e08b5847ee9c
+      # https://github.com/grafana/loki/releases/download/v3.6.23/loki-windows-amd64.exe.zip
+      windows-amd64: sha256:a813b992330a7420d373a671bc428d090378c9f06d6a07de0e29d80eebee89e5
+    loki-canary:
+      # https://github.com/grafana/loki/releases/download/v3.6.23/loki-canary-linux-amd64.zip
+      linux-amd64: sha256:d7a7f632a12a2b2678e32a726c7ae7bf9f26390f7c9296a938052a50cb70e8b7
+      # https://github.com/grafana/loki/releases/download/v3.6.23/loki-canary-linux-arm.zip
+      linux-arm: sha256:01b6dc437a6832eac29809ed3c58fcaeb3d770dcb6c3517578fc590019de4191
+      # https://github.com/grafana/loki/releases/download/v3.6.23/loki-canary-linux-arm64.zip
+      linux-arm64: sha256:b5f0733b6876d5ebeb53577a115bdc9dec401bfe7928ee1cfcd147fac33a2ec5
+      # https://github.com/grafana/loki/releases/download/v3.6.23/loki-canary-darwin-amd64.zip
+      darwin-amd64: sha256:a58e3157bbb18f6641c06e56386b674fbb2ad947f13ce7a8c01bbf8fce16d2a0
+      # https://github.com/grafana/loki/releases/download/v3.6.23/loki-canary-darwin-arm64.zip
+      darwin-arm64: sha256:3b8904c004790d80809f3453fd8d9531ce152724163b1c064eb27165f7af7347
+      # https://github.com/grafana/loki/releases/download/v3.6.23/loki-canary-windows-amd64.exe.zip
+      windows-amd64: sha256:5301c8a53158a6f5344bfdd6cbe6c9db0e06590cc93fc94bafe66d6bda9378eb
+    logcli:
+      # https://github.com/grafana/loki/releases/download/v3.6.23/logcli-linux-amd64.zip
+      linux-amd64: sha256:122413b0901d8d0c633b5aa0acb1c7ac8907b94254f544e5847d5895c6ca95d1
+      # https://github.com/grafana/loki/releases/download/v3.6.23/logcli-linux-arm.zip
+      linux-arm: sha256:0268953082b173e674393c2b4cc285ec89ea21f2942dc098f09362a8c497f394
+      # https://github.com/grafana/loki/releases/download/v3.6.23/logcli-linux-arm64.zip
+      linux-arm64: sha256:c5fe7fcbdfe77e3689f789024855807de7da71f08364bb85064286c8f71f11b0
+      # https://github.com/grafana/loki/releases/download/v3.6.23/logcli-darwin-amd64.zip
+      darwin-amd64: sha256:6765f1e9c18d9ce5ecdeb05f6c085e64c44c7f73c4e746bcb13496b5ca5d9252
+      # https://github.com/grafana/loki/releases/download/v3.6.23/logcli-darwin-arm64.zip
+      darwin-arm64: sha256:a114fb45f88fc639ef9983b29cecdc9abad6cfd429cd663ac0f50be143df7d10
+      # https://github.com/grafana/loki/releases/download/v3.6.23/logcli-windows-amd64.exe.zip
+      windows-amd64: sha256:fb9260cebfa9edd75bfa2412b4bfce926fe318d1d0e0a2b36b17f7de4ec36d00
+  '3.7.11':
+    loki:
+      # https://github.com/grafana/loki/releases/download/v3.7.11/loki-linux-amd64.zip
+      linux-amd64: sha256:85063c20203a7c1f24c2eaab3b057ae088a849118a1ee7828351785ce195af79
+      # https://github.com/grafana/loki/releases/download/v3.7.11/loki-linux-arm.zip
+      linux-arm: sha256:42ebeb03dc7f5e6275a77d9d53d58258114947045475d4ecda49aacfffc082a7
+      # https://github.com/grafana/loki/releases/download/v3.7.11/loki-linux-arm64.zip
+      linux-arm64: sha256:d298898ecc1452337db75a5eef71250a541d1d18b8277730ce5987920ec8d1e3
+      # https://github.com/grafana/loki/releases/download/v3.7.11/loki-darwin-amd64.zip
+      darwin-amd64: sha256:4325b0fad6d0421346bc07b438808e2e1000da6ed2b1407dd7f64b06f97ca0e7
+      # https://github.com/grafana/loki/releases/download/v3.7.11/loki-darwin-arm64.zip
+      darwin-arm64: sha256:2d5330e71528e27b05e455f1436692f1619cffd5e66945c02c8c4a6c2e9b7c41
+      # https://github.com/grafana/loki/releases/download/v3.7.11/loki-windows-amd64.exe.zip
+      windows-amd64: sha256:25614f6ac51ffc596a699a77a37ebf6a814587565ea23eb2d4c49e3b7a71efbb
+    loki-canary:
+      # https://github.com/grafana/loki/releases/download/v3.7.11/loki-canary-linux-amd64.zip
+      linux-amd64: sha256:a63251a407ffe9b3b6ff2b9c172823a9d582e8160992693400017731a60b46b9
+      # https://github.com/grafana/loki/releases/download/v3.7.11/loki-canary-linux-arm.zip
+      linux-arm: sha256:dee31d6718b9e837f4eb8e0d0d664557b4c133c9c9633d635fb57a9da0e9e5b5
+      # https://github.com/grafana/loki/releases/download/v3.7.11/loki-canary-linux-arm64.zip
+      linux-arm64: sha256:80e198c9bd293536d9856250999235aadc60607a5f3d26b1674e0bdb8f2a2b8a
+      # https://github.com/grafana/loki/releases/download/v3.7.11/loki-canary-darwin-amd64.zip
+      darwin-amd64: sha256:cac321422d442458cffd1a7f7ce844bd8a8bf04184da5ece9ca21fc4f056487c
+      # https://github.com/grafana/loki/releases/download/v3.7.11/loki-canary-darwin-arm64.zip
+      darwin-arm64: sha256:e547417cb4622927cb48d4a17859a75a51519fb8a96862499aa05567639afafc
+      # https://github.com/grafana/loki/releases/download/v3.7.11/loki-canary-windows-amd64.exe.zip
+      windows-amd64: sha256:77eab020d703438646259c4f4762506a037e34f0c85c09f5d306b80b0d4e95d0
+    logcli:
+      # https://github.com/grafana/loki/releases/download/v3.7.11/logcli-linux-amd64.zip
+      linux-amd64: sha256:105e26da6cc476a204fc7f5e65d81f9f3b8e8da15ae58da14e2b45cc5514aae9
+      # https://github.com/grafana/loki/releases/download/v3.7.11/logcli-linux-arm.zip
+      linux-arm: sha256:50d6ae0c2516851ee0275b4c4df1776f946adc4d638cb52f4a0186bf603da60b
+      # https://github.com/grafana/loki/releases/download/v3.7.11/logcli-linux-arm64.zip
+      linux-arm64: sha256:94b4126170dd99e48a6a141c551ccd26c3d4ffebd8afa450d9debd9818817cca
+      # https://github.com/grafana/loki/releases/download/v3.7.11/logcli-darwin-amd64.zip
+      darwin-amd64: sha256:56bb6d22feaf03ef54e41f276e4524355d761c49b21bbf898e610d07efa64001
+      # https://github.com/grafana/loki/releases/download/v3.7.11/logcli-darwin-arm64.zip
+      darwin-arm64: sha256:751a84ea454bd68ce80333c867622758be569139a3daea73687c7e5eb537dd20
+      # https://github.com/grafana/loki/releases/download/v3.7.11/logcli-windows-amd64.exe.zip
+      windows-amd64: sha256:d413fffb9f7bf9103dc96b18bfb7899fdbb34ba4f7d8d761c7208bde00871a4b
